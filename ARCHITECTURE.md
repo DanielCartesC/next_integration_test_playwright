@@ -294,7 +294,7 @@ Usuario intenta acceder a /home
 ## Estructura de Archivos Real
 
 ```
-next_integration_test/
+next-playwright-integration/
 ├── src/
 │   ├── app/                    # Rutas y páginas
 │   │   ├── login/

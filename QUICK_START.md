@@ -1,21 +1,20 @@
-# 🚀 Quick Start - Comandos Rápidos
+# Inicio rápido
 
 ## Instalación Express (5 minutos)
 
 ```powershell
-# 1. Navegar al proyecto
-cd c:\Workspace\otros\next_integration_test
+# 1. Clonar el repositorio (omítelo si ya estás en la carpeta)
+git clone https://github.com/DanielCartesC/next-playwright-integration.git
+cd next-playwright-integration
 
 # 2. Instalar dependencias
 npm install
 
-# 3. Instalar navegadores de Playwright
-npx playwright install
+# 3. Instalar Chromium y crear el entorno local
+npx playwright install chromium
+Copy-Item .env.example .env.local
 
-# 4. Iniciar la aplicación
-npm run dev
-
-# 5. En otra terminal, ejecutar los tests
+# 4. Ejecutar las pruebas (Playwright inicia Next.js automáticamente)
 npm test
 ```
 
@@ -43,7 +42,9 @@ npx playwright show-report                     # Ver reporte HTML
 npx playwright show-trace test-results/.../trace.zip
 ```
 
-## Credenciales de Prueba
+## Credenciales de demostración
+
+La autenticación es simulada y solo sirve para este ejemplo. Los valores se configuran en `.env.local`, creado desde `.env.example`.
 
 **Usuario válido:**
 - Email: `test.user@example.com`
@@ -115,16 +116,16 @@ npx kill-port 3000
 npx playwright install --with-deps
 ```
 
-### Limpiar y reinstalar
+### Limpiar y reinstalar en PowerShell
 ```powershell
-rm -rf node_modules
-rm -rf .next
+Remove-Item -Recurse -Force node_modules, .next
 npm install
 ```
 
 ### Ver logs detallados
 ```powershell
-DEBUG=pw:api npm test
+$env:DEBUG = 'pw:api'
+npm test
 ```
 
 ## Atajos de Teclado en Test UI
@@ -189,4 +190,4 @@ npm test                        # Test
 
 ---
 
-¡Listo para empezar! 🎉
+Consulta [INSTALACION.md](INSTALACION.md) para más detalles.

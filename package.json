@@ -1,5 +1,5 @@
 {
-  "name": "next-integration-test",
+  "name": "next-playwright-integration",
   "version": "0.1.0",
   "private": true,
   "scripts": {

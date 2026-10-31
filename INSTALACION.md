@@ -1,68 +1,45 @@
-# 📦 Instalación de Dependencias
+# Instalación
 
-## 🚀 Comandos de Instalación
+## Requisitos
 
-### **1. Instalar dependencias de Node.js**
-```powershell
-npm install
-```
-Instala Next.js, React, Zustand, TypeScript y todas las librerías necesarias.
+- Node.js 18.17 o superior
+- npm
 
----
-
-### **2. Instalar navegadores de Playwright**
-```powershell
-npx playwright install
-```
-Descarga Chromium, Firefox y Webkit para ejecutar los tests.
-
----
-
-### **3. Instalar dotenv (variables de entorno)**
-```powershell
-npm install --save-dev dotenv
-```
-Maneja las variables de entorno del archivo `.env.local`.
-
----
-
-### **4. Instalar tipos de TypeScript para dotenv**
-```powershell
-npm install --save-dev @types/dotenv
-```
-Agrega autocompletado y validación de tipos para dotenv.
-
----
-
-## ⚡ Instalar TODO de una vez
-
-```powershell
-npm install && npx playwright install
-```
-
----
-
-## 🔄 Reinstalar desde cero
-
-```powershell
-Remove-Item -Recurse -Force node_modules, .next
-npm install
-npx playwright install
-```
-
----
-
-## ✅ Verificar instalación
+Comprueba que están disponibles:
 
 ```powershell
 node --version
 npm --version
-npx playwright --version
 ```
 
----
+## Preparar el proyecto
 
-## 📚 Documentación Relacionada
+Desde la carpeta del repositorio, instala las dependencias y el navegador configurado para las pruebas:
 
-- `EJECUTAR_TESTS.md` - Cómo ejecutar los tests
-- `QUICK_START.md` - Guía rápida de inicio
+```powershell
+npm ci
+npx playwright install chromium
+Copy-Item .env.example .env.local
+```
+
+`npm ci` instala las versiones fijadas en `package-lock.json`. El archivo `.env.local` contiene únicamente valores de demostración; no agregues secretos ni credenciales reales.
+
+## Ejecutar
+
+```powershell
+npm run dev
+```
+
+En otra terminal, ejecuta las pruebas:
+
+```powershell
+npm test
+```
+
+Playwright inicia la aplicación automáticamente al ejecutar la suite. También puedes iniciar la interfaz interactiva con `npm run test:ui`.
+
+## Documentación relacionada
+
+- [README](README.md): descripción del proyecto, estructura y comandos
+- [EJECUTAR_TESTS.md](EJECUTAR_TESTS.md): opciones para ejecutar y depurar pruebas
+- [QUICK_START.md](QUICK_START.md): referencia rápida de comandos

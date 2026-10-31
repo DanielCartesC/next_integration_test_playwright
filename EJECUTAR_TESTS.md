@@ -82,8 +82,7 @@ npm run test:ui
 ### **1️⃣ Abrir Primera Terminal**
 
 ```powershell
-# Navegar al proyecto
-cd c:\Workspace\otros\next_integration_test
+# Desde la carpeta del repositorio clonado
 
 # Iniciar servidor
 npm run dev

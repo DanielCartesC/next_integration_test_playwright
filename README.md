@@ -1,10 +1,12 @@
-# 🚀 Next.js Integration Tests - Proyecto de Ejemplo
+# Next.js + Playwright: pruebas de integración
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)
 ![Playwright](https://img.shields.io/badge/Playwright-1.48-green?style=flat-square&logo=playwright)
 
-Proyecto profesional de Next.js con pruebas de integración automatizadas usando Playwright. Implementa una arquitectura limpia con separación de responsabilidades y patrones de diseño modernos.
+Ejemplo práctico de una aplicación Next.js con pruebas de integración end-to-end usando Playwright y TypeScript. Incluye un flujo de autenticación simulado, Page Objects y una estructura por capas para explorar y adaptar.
+
+> La autenticación y las credenciales de este repositorio son únicamente demostrativas. No uses este ejemplo como sistema de autenticación para una aplicación real.
 
 ## 📋 Tabla de Contenidos
 
@@ -33,7 +35,7 @@ Proyecto profesional de Next.js con pruebas de integración automatizadas usando
 ## 📁 Estructura del Proyecto
 
 ```
-next_integration_test/
+next-playwright-integration/
 ├── src/
 │   ├── app/                          # App Router de Next.js
 │   │   ├── login/                    # Página de login
@@ -70,7 +72,6 @@ next_integration_test/
 │       ├── test-environment.ts       # Configuración del entorno
 │       └── test-helpers.ts           # Funciones helper
 │
-├── .env.local                        # Variables de entorno (local)
 ├── .env.example                      # Ejemplo de variables
 ├── playwright.config.ts              # Configuración de Playwright
 ├── next.config.js                    # Configuración de Next.js
@@ -96,10 +97,11 @@ npm --version
 
 ## 📦 Instalación
 
-### Paso 1: Clonar o Navegar al Proyecto
+### Paso 1: Clonar el repositorio
 
 ```powershell
-cd c:\Workspace\otros\next_integration_test
+git clone https://github.com/DanielCartesC/next-playwright-integration.git
+cd next-playwright-integration
 ```
 
 ### Paso 2: Instalar Dependencias
@@ -114,25 +116,31 @@ Esto instalará todas las dependencias necesarias:
 - Playwright (para pruebas)
 - Zustand (para manejo de estado)
 
-### Paso 3: Instalar Navegadores para Playwright
+### Paso 3: Instalar Chromium para Playwright
 
 ```powershell
-npx playwright install
+npx playwright install chromium
 ```
 
-Este comando descarga los navegadores necesarios (Chromium, Firefox, WebKit) para ejecutar las pruebas.
+La configuración de este proyecto ejecuta las pruebas en Chromium.
+
+### Paso 4: Crear el archivo de entorno local
+
+```powershell
+Copy-Item .env.example .env.local
+```
 
 ## ⚙️ Configuración
 
 ### Variables de Entorno
 
-El archivo `.env.local` ya está creado con valores por defecto. Puedes modificarlo según tus necesidades:
+El archivo `.env.local` se crea a partir de `.env.example`. Los valores incluidos son de demostración y puedes modificarlos para tus pruebas locales:
 
 ```env
 # API Configuration
 NEXT_PUBLIC_API_URL=https://api.example.com
 
-# Test User Credentials (QA Environment)
+# Credenciales locales para la autenticación simulada
 TEST_USER_EMAIL=test.user@example.com
 TEST_USER_PASSWORD=TestPassword123
 
@@ -141,7 +149,7 @@ TEST_INVALID_EMAIL=invalid@example.com
 TEST_INVALID_PASSWORD=wrongpassword
 ```
 
-**Nota:** Para producción, usa un archivo `.env.production` con credenciales reales.
+No introduzcas credenciales reales en este ejemplo. La autenticación es local y simulada; no hay una API de autenticación real.
 
 ## 🚀 Ejecución de la Aplicación
 
@@ -438,8 +446,8 @@ npx kill-port 3000
 
 ## 📄 Licencia
 
-Este proyecto es de código abierto y está disponible bajo la licencia MIT.
+Distribuido bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE) para ver el texto completo. El software se ofrece "tal cual", sin garantías ni responsabilidad por daños, según los términos de esa licencia.
 
 ---
 
-**Desarrollado con ❤️ usando Next.js y Playwright**
+Desarrollado con Next.js, TypeScript y Playwright.
